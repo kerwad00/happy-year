@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>مريم الجميلة — مدح يومي</title>
+<style>
+  body{font-family: "Simplified Arabic", "Arial", sans-serif; background: linear-gradient(180deg,#fff7fb,#fffde6); margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;}
+  .card{width:96%;max-width:420px;background:white;border-radius:18px;padding:20px;box-shadow:0 10px 30px rgba(0,0,0,0.12);text-align:center;}
+  h1{margin:0 0 8px;font-size:20px}
+  p.lead{margin:0 0 14px;color:#444}
+  .praise{font-size:18px;padding:14px;border-radius:12px;background:linear-gradient(90deg,#fff,#fff3f8);min-height:86px;display:flex;align-items:center;justify-content:center}
+  button{margin-top:14px;padding:10px 14px;border:0;border-radius:10px;background:#ff6fb5;color:white;font-size:16px;cursor:pointer}
+  .emoji{font-size:40px;display:block;margin-bottom:8px}
+  @media (max-width:420px){ .card{padding:14px} .praise{font-size:16px} }
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>عيد ميلاد سعيد يا مريم 🎉</h1>
+  <p class="lead">افتح التطبيق الآن لتسمعي/تقري مديح جديد لها ✨</p>
+  <div class="praise" id="praiseBox">
+    <div>
+      <div class="emoji" id="emoji">🌟</div>
+      <div id="praiseText">مرّحبًا — تحضير مفاجأة لمريم...</div>
+    </div>
+  </div>
+  <button id="newBtn">مدح جديد</button>
+  <p style="margin-top:10px;font-size:12px;color:#777">اضغط على زر "إضافة إلى الشاشة الرئيسية" لحفظه كتطبيق</p>
+</div>
+
+<!-- صوت اختياري: ضع music.mp3 في نفس المجلد أو احذف السطر -->
+<audio id="ding" src="ding.mp3" preload="auto"></audio>
+
+<script>
+const name = "مريم قشيش"; // غيّر الاسم إن رغبت
+const praises = [
+  `${name}، ابتسامتك تنوّر كل مكان تدخلينه.`,
+  `يا سلام على طيبة قلب ${name} — الناس تحبها بلا سبب!`,
+  `${name}، أنتِ مبدعة أكثر مما تتوقعين.`,
+  `وجودك يخلّي اليوم أحلى — هذا قانون!`,
+  `${name}، حتى القمر يغار من نور عيونك.`,
+  `مهارتك لا توصف — فخورين فيك يا ${name}.`,
+  `ضحكتك تغني أحلى أغانينا.`,
+  `${name}، كل شيء جميل يبدأ بوجودك.`,
+  `لو كانت الطيبة بطولة، ${name} كانت البطل بلا منازع.`,
+  `${name}، كل سنة وأنتِ أحلى وأقوى.`
+];
+
+const emojis = ["🌟","🎀","💖","✨","🌸","🎉","😍","🥰","🤩","💫"];
+
+function rand(a){ return Math.floor(Math.random()*a); }
+
+function showRandom(){
+  const t = praises[rand(praises.length)];
+  const e = emojis[rand(emojis.length)];
+  const box = document.getElementById('praiseBox');
+  const txt = document.getElementById('praiseText');
+  const emo = document.getElementById('emoji');
+  // أنيمي بسيط:
+  box.style.transform = "scale(0.96)";
+  setTimeout(()=> box.style.transform = "scale(1)",120);
+  txt.textContent = t;
+  emo.textContent = e;
+  // صوت: تشغيل لو متوفر
+  const ding = document.getElementById('ding');
+  if(ding && !ding.paused){ ding.currentTime = 0; ding.play().catch(()=>{}); }
+}
+
+document.getElementById('newBtn').addEventListener('click', showRandom);
+
+// عند فتح الصفحة أول مرة
+window.addEventListener('load', ()=> {
+  setTimeout(showRandom, 300);
+});
+</script>
+</body>
+</html>
